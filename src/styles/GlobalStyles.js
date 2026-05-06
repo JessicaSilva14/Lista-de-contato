@@ -1,0 +1,57 @@
+import { createGlobalStyle } from 'styled-components'
+
+const GlobalStyles = createGlobalStyle`
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --bg:           #0a0a0f;
+    --surface:      #111118;
+    --surface2:     #1a1a26;
+    --border:       #2a2a40;
+    --accent:       #c8f53c;
+    --accent2:      #7c6af7;
+    --text:         #f0f0f8;
+    --text-muted:   #6a6a8a;
+    --danger:       #ff5566;
+    --radius:       16px;
+    --font-display: 'Syne', sans-serif;
+    --font-body:    'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,106,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(200,245,60,0.07) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+`
+
+export default GlobalStyles
